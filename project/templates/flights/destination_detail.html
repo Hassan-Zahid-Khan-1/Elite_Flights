@@ -1,0 +1,412 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ destination.name }}, {{ destination.country }} - Elite Flights{% endblock %}
+
+{% block content %}
+<!-- Navbar (same as home page) -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+    <!-- Top bar with mobile number -->
+    <div class="bg-blue-800 text-white py-2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-end">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="phone" class="h-4 w-4"></i>
+                    <span class="text-sm font-medium">Call us: 07774</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <a href="{% url 'flights:home' %}" class="flex items-center space-x-2">
+                    <i data-lucide="plane" class="h-8 w-8 text-blue-800"></i>
+                    <span class="text-2xl font-bold text-blue-800">Elite Flights</span>
+                </a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="{% url 'flights:home' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">Home</a>
+                
+                <!-- Flights Dropdown -->
+                <div class="relative dropdown">
+                    <button class="flex items-center space-x-1 text-gray-700 hover:text-blue-800 transition-colors font-medium">
+                        <span>Flights</span>
+                        <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                    </button>
+                    
+                    <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-10">
+                        {% for dest in flight_destinations %}
+                        <a href="{% url 'flights:destination_detail' dest %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">{{ dest }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Business Class Flights Dropdown -->
+                <div class="relative dropdown">
+                    <button class="flex items-center space-x-1 text-gray-700 hover:text-blue-800 transition-colors font-medium">
+                        <span>Business Class Flights</span>
+                        <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                    </button>
+                    
+                    <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-10">
+                        {% for dest in business_destinations %}
+                        <a href="{% url 'flights:business_class_detail' dest %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">{{ dest }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <a href="{% url 'flights:hotels' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">Hotels</a>
+                <a href="{% url 'flights:holidays' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">Holidays</a>
+                <a href="{% url 'flights:terms' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">Terms & Conditions</a>
+                <a href="{% url 'flights:about' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">About Us</a>
+                <a href="{% url 'flights:contact' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">Contact Us</a>
+
+                <button onclick="openModal('booking-modal')" class="bg-blue-800 text-white px-6 py-2 rounded-lg hover:bg-blue-900 transition-colors font-medium">
+                    Book Now
+                </button>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-md text-gray-700 hover:text-blue-800">
+                <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Booking Modal -->
+<div id="booking-modal" class="modal">
+    <div class="modal-content">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Book Flight to {{ destination.name }}</h2>
+            <button onclick="closeModal('booking-modal')" class="text-gray-500 hover:text-gray-700">
+                <i data-lucide="x" class="h-6 w-6"></i>
+            </button>
+        </div>
+        
+        <form onsubmit="handleBookingForm(event)" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" name="full_name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                    <input type="tel" name="phone" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Destination</label>
+                    <input type="text" name="destination" value="{{ destination.name }}, {{ destination.country }}" readonly class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Departure Date</label>
+                    <input type="date" name="departure_date" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Return Date</label>
+                    <input type="date" name="return_date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Passengers</label>
+                    <select name="passengers" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option>1 Adult</option>
+                        <option>2 Adults</option>
+                        <option>3 Adults</option>
+                        <option>4 Adults</option>
+                        <option>1 Adult, 1 Child</option>
+                        <option>2 Adults, 1 Child</option>
+                        <option>2 Adults, 2 Children</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Class</label>
+                    <select name="class" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option>Economy</option>
+                        <option>Premium Economy</option>
+                        <option>Business</option>
+                        <option>First Class</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Special Requirements</label>
+                <textarea name="special_requirements" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Any special requirements or preferences..."></textarea>
+            </div>
+            
+            <div class="flex gap-4 pt-4">
+                <button type="button" onclick="closeModal('booking-modal')" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-400 transition-colors">
+                    Cancel
+                </button>
+                <button type="submit" class="flex-1 bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                    Submit Booking Request
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="relative h-[50vh] min-h-[400px] bg-cover bg-center bg-no-repeat" 
+     style="background-image: url('{{ destination.image_url }}');">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    
+    <div class="relative z-10 h-full flex items-center justify-center">
+        <div class="text-center text-white max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                {{ destination.name }}
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-200">
+                {{ destination.country }}
+            </p>
+            
+            <button onclick="openModal('booking-modal')" class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Book Your Flight Now
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Destination Information -->
+<div class="bg-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <!-- Main Content -->
+            <div class="lg:col-span-2">
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">
+                    Flights to {{ destination.name }}, {{ destination.country }}
+                </h2>
+                
+                <div class="prose prose-lg text-gray-700 mb-8">
+                    <p>
+                        {{ destination.description|default:"Discover the beauty and culture of "|add:destination.name|add:", "|add:destination.country|add:". Book your flight today and experience an unforgettable journey to this amazing destination." }}
+                    </p>
+                </div>
+
+                <!-- Flight Information -->
+                <div class="bg-blue-50 rounded-xl p-6 mb-8">
+                    <h3 class="text-xl font-semibold text-blue-900 mb-4">Flight Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <span class="font-medium text-blue-800">Flight Duration:</span>
+                            <span class="text-gray-700 ml-2">{{ destination.flight_duration|default:"Contact us for details" }}</span>
+                        </div>
+                        <div>
+                            <span class="font-medium text-blue-800">Best Time to Visit:</span>
+                            <span class="text-gray-700 ml-2">{{ destination.best_time_to_visit|default:"Year-round" }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlights -->
+                {% if destination.highlights %}
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Destination Highlights</h3>
+                    <ul class="space-y-2">
+                        {% for highlight in destination.highlights %}
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle" class="h-5 w-5 text-green-600 mt-0.5"></i>
+                            <span class="text-gray-700">{{ highlight }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                <!-- Visa Requirements -->
+                {% if destination.visa_requirements %}
+                <div class="bg-yellow-50 rounded-xl p-6">
+                    <h3 class="text-xl font-semibold text-yellow-900 mb-4">Visa Requirements</h3>
+                    <p class="text-yellow-800">{{ destination.visa_requirements }}</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="lg:col-span-1">
+                <!-- Quick Booking Card -->
+                <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl p-6 text-white mb-8">
+                    <h3 class="text-xl font-bold mb-4">Quick Booking</h3>
+                    <p class="mb-6">Ready to book your flight to {{ destination.name }}?</p>
+                    
+                    <button onclick="openModal('booking-modal')" class="w-full bg-white text-blue-800 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors mb-4">
+                        Book Now
+                    </button>
+                    
+                    <div class="text-center">
+                        <p class="text-blue-200 text-sm">Or call us at</p>
+                        <p class="text-xl font-bold">07774</p>
+                    </div>
+                </div>
+
+                <!-- Available Deals -->
+                {% if flight_deals %}
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Available Deals</h3>
+                    
+                    {% for deal in flight_deals %}
+                    <div class="border-b border-gray-200 pb-4 mb-4 last:border-b-0 last:pb-0 last:mb-0">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="font-medium text-gray-900">{{ deal.route }}</p>
+                                <p class="text-sm text-gray-600">Economy Class</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-2xl font-bold text-blue-800">{{ deal.formatted_price }}</p>
+                                <button onclick="openModal('booking-modal')" class="text-sm bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition-colors">
+                                    Book
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Why Choose Elite Flights -->
+<div class="bg-gray-50 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Why Choose Elite Flights?</h2>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="shield" class="h-8 w-8 text-blue-600"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">ATOL Protected</h3>
+                <p class="text-gray-600">Your money is safe with our ATOL certification</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="credit-card" class="h-8 w-8 text-green-600"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Flexible Payments</h3>
+                <p class="text-gray-600">Book now, pay later with flexible installments</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="bg-orange-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="headphones" class="h-8 w-8 text-orange-600"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">24/7 Support</h3>
+                <p class="text-gray-600">Expert travel support whenever you need it</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <!-- Company Info -->
+            <div>
+                <div class="flex items-center space-x-2 mb-6">
+                    <i data-lucide="plane" class="h-8 w-8 text-blue-400"></i>
+                    <span class="text-2xl font-bold">Elite Flights</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <a href="{% url 'flights:about' %}" class="block text-gray-300 hover:text-white transition-colors">About Us</a>
+                    <a href="{% url 'flights:terms' %}" class="block text-gray-300 hover:text-white transition-colors">Terms & Conditions</a>
+                    <a href="{% url 'flights:contact' %}" class="block text-gray-300 hover:text-white transition-colors">Contact Us</a>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="phone" class="h-5 w-5 text-blue-400"></i>
+                        <span>07774</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div>
+                <h3 class="text-xl font-bold mb-6">Your Money is Safe</h3>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-4 text-center">
+                        <i data-lucide="shield" class="h-8 w-8 text-blue-600 mx-auto mb-2"></i>
+                        <div class="text-gray-900 font-bold">ATOL PROTECTED</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full inline-block font-semibold">
+                            ✓ Your Money is Safe
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="mt-12 pt-8 border-t border-gray-700 text-center">
+            <p class="text-gray-400">
+                © Copyright 2025 Elite Flights. All Rights Reserved.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    }
+    
+    // Modal functions
+    function openModal(modalId) {
+        document.getElementById(modalId).classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+    }
+    
+    // Booking form handling
+    function handleBookingForm(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        
+        // Here you would send the booking data to the server
+        console.log('Booking submitted:', Object.fromEntries(formData));
+        alert('Thank you for your booking request! We will contact you shortly.');
+        closeModal('booking-modal');
+    }
+</script>
+{% endblock %}

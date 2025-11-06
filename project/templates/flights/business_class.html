@@ -1,0 +1,458 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Business Class Flights - Elite Flights{% endblock %}
+
+{% block content %}
+<!-- Navbar -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+    <!-- Top bar with mobile number -->
+    <div class="bg-blue-800 text-white py-2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-end">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="phone" class="h-4 w-4"></i>
+                    <span class="text-sm font-medium">Call us: 07774</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <a href="{% url 'flights:home' %}" class="flex items-center space-x-2">
+                    <i data-lucide="plane" class="h-8 w-8 text-blue-800"></i>
+                    <span class="text-2xl font-bold text-blue-800">Elite Flights</span>
+                </a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="{% url 'flights:home' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">Home</a>
+                
+                <!-- Flights Dropdown -->
+                <div class="relative dropdown">
+                    <button class="flex items-center space-x-1 text-gray-700 hover:text-blue-800 transition-colors font-medium">
+                        <span>Flights</span>
+                        <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                    </button>
+                    
+                    <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-10">
+                        <a href="{% url 'flights:destination_detail' 'Banjul' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Banjul</a>
+                        <a href="{% url 'flights:destination_detail' 'Delhi' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Delhi</a>
+                        <a href="{% url 'flights:destination_detail' 'Harare' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Harare</a>
+                        <a href="{% url 'flights:destination_detail' 'New York' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">New York</a>
+                        <a href="{% url 'flights:destination_detail' 'Accra' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Accra</a>
+                        <a href="{% url 'flights:destination_detail' 'Guangzhou' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Guangzhou</a>
+                        <a href="{% url 'flights:destination_detail' 'Lagos' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Lagos</a>
+                        <a href="{% url 'flights:destination_detail' 'Cape Town' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Cape Town</a>
+                        <a href="{% url 'flights:destination_detail' 'Nairobi' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Nairobi</a>
+                        <a href="{% url 'flights:destination_detail' 'Mogadishu' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Mogadishu</a>
+                    </div>
+                </div>
+                
+                <!-- Business Class Flights Dropdown -->
+                <div class="relative dropdown">
+                    <button class="flex items-center space-x-1 text-blue-800 font-medium">
+                        <span>Business Class Flights</span>
+                        <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                    </button>
+                    
+                    <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-10">
+                        <a href="{% url 'flights:business_class_detail' 'Bangkok' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Bangkok</a>
+                        <a href="{% url 'flights:business_class_detail' 'Sydney' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Sydney</a>
+                        <a href="{% url 'flights:business_class_detail' 'Phuket' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Phuket</a>
+                        <a href="{% url 'flights:business_class_detail' 'Melbourne' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Melbourne</a>
+                        <a href="{% url 'flights:business_class_detail' 'Johannesburg' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Johannesburg</a>
+                        <a href="{% url 'flights:business_class_detail' 'Dubai' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Dubai</a>
+                        <a href="{% url 'flights:business_class_detail' 'Brisbane' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Brisbane</a>
+                        <a href="{% url 'flights:business_class_detail' 'Orlando' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Orlando</a>
+                        <a href="{% url 'flights:business_class_detail' 'Perth' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Perth</a>
+                        <a href="{% url 'flights:business_class_detail' 'Tokyo' %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">Tokyo</a>
+                    </div>
+                </div>
+                
+                <a href="{% url 'flights:hotels' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">Hotels</a>
+                <a href="{% url 'flights:holidays' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">Holidays</a>
+                <a href="{% url 'flights:terms' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">Terms & Conditions</a>
+                <a href="{% url 'flights:about' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">About Us</a>
+                <a href="{% url 'flights:contact' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">Contact Us</a>
+
+                <button onclick="openModal('booking-modal')" class="bg-blue-800 text-white px-6 py-2 rounded-lg hover:bg-blue-900 transition-colors font-medium">
+                    Book Now
+                </button>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-md text-gray-700 hover:text-blue-800">
+                <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Booking Modal -->
+<div id="booking-modal" class="modal">
+    <div class="modal-content">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Book Business Class Flight</h2>
+            <button onclick="closeModal('booking-modal')" class="text-gray-500 hover:text-gray-700">
+                <i data-lucide="x" class="h-6 w-6"></i>
+            </button>
+        </div>
+        
+        <form onsubmit="handleBookingForm(event)" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" name="full_name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                    <input type="tel" name="phone" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Destination</label>
+                    <select name="destination" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Select Destination</option>
+                        <option>Bangkok</option>
+                        <option>Sydney</option>
+                        <option>Phuket</option>
+                        <option>Melbourne</option>
+                        <option>Johannesburg</option>
+                        <option>Dubai</option>
+                        <option>Brisbane</option>
+                        <option>Orlando</option>
+                        <option>Perth</option>
+                        <option>Tokyo</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Departure Date</label>
+                    <input type="date" name="departure_date" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Return Date</label>
+                    <input type="date" name="return_date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Passengers</label>
+                    <select name="passengers" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option>1 Adult</option>
+                        <option>2 Adults</option>
+                        <option>3 Adults</option>
+                        <option>4 Adults</option>
+                        <option>1 Adult, 1 Child</option>
+                        <option>2 Adults, 1 Child</option>
+                        <option>2 Adults, 2 Children</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Class</label>
+                    <select name="class" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option selected>Business</option>
+                        <option>First Class</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Special Requirements</label>
+                <textarea name="special_requirements" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Any special requirements or preferences..."></textarea>
+            </div>
+            
+            <div class="flex gap-4 pt-4">
+                <button type="button" onclick="closeModal('booking-modal')" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-400 transition-colors">
+                    Cancel
+                </button>
+                <button type="submit" class="flex-1 bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                    Submit Booking Request
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="relative h-[50vh] min-h-[400px] bg-cover bg-center bg-no-repeat" 
+     style="background-image: url('https://images.pexels.com/photos/1309644/pexels-photo-1309644.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop');">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    
+    <div class="relative z-10 h-full flex items-center justify-center">
+        <div class="text-center text-white max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                Business Class Flights
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-200">
+                Experience luxury and comfort at 35,000 feet
+            </p>
+            
+            <button onclick="openModal('booking-modal')" class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Book Business Class Now
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Business Class Features -->
+<div class="bg-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Why Choose Business Class?</h2>
+            <p class="text-xl text-gray-600">Experience the ultimate in comfort and luxury</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <div class="text-center">
+                <div class="bg-blue-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="armchair" class="h-8 w-8 text-blue-600"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Lie-Flat Seats</h3>
+                <p class="text-gray-600">Fully reclining seats that convert to comfortable beds</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="bg-green-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="utensils" class="h-8 w-8 text-green-600"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Gourmet Dining</h3>
+                <p class="text-gray-600">Chef-prepared meals with premium wine selection</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="bg-orange-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="wifi" class="h-8 w-8 text-orange-600"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">Premium Amenities</h3>
+                <p class="text-gray-600">High-speed WiFi, entertainment system, and luxury amenities</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Business Class Destinations -->
+<div class="bg-gray-50 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">Business Class Destinations</h2>
+            <p class="text-xl text-gray-600">Fly in luxury to these amazing destinations</p>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+            <a href="{% url 'flights:business_class_detail' 'Bangkok' %}" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <img src="https://images.pexels.com/photos/1007657/pexels-photo-1007657.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Bangkok" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">Bangkok</h3>
+                    <p class="text-gray-600 text-sm">Thailand</p>
+                    <p class="text-blue-800 font-bold mt-2">from £1,299</p>
+                </div>
+            </a>
+            
+            <a href="{% url 'flights:business_class_detail' 'Sydney' %}" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <img src="https://images.pexels.com/photos/995765/pexels-photo-995765.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Sydney" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">Sydney</h3>
+                    <p class="text-gray-600 text-sm">Australia</p>
+                    <p class="text-blue-800 font-bold mt-2">from £1,899</p>
+                </div>
+            </a>
+            
+            <a href="{% url 'flights:business_class_detail' 'Dubai' %}" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <img src="https://images.pexels.com/photos/1470405/pexels-photo-1470405.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Dubai" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">Dubai</h3>
+                    <p class="text-gray-600 text-sm">UAE</p>
+                    <p class="text-blue-800 font-bold mt-2">from £999</p>
+                </div>
+            </a>
+            
+            <a href="{% url 'flights:business_class_detail' 'Tokyo' %}" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <img src="https://images.pexels.com/photos/161251/senso-ji-temple-japan-kyoto-landmark-161251.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Tokyo" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">Tokyo</h3>
+                    <p class="text-gray-600 text-sm">Japan</p>
+                    <p class="text-blue-800 font-bold mt-2">from £1,599</p>
+                </div>
+            </a>
+            
+            <a href="{% url 'flights:business_class_detail' 'Melbourne' %}" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <img src="https://images.pexels.com/photos/995765/pexels-photo-995765.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Melbourne" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">Melbourne</h3>
+                    <p class="text-gray-600 text-sm">Australia</p>
+                    <p class="text-blue-800 font-bold mt-2">from £1,799</p>
+                </div>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-6">
+            <a href="{% url 'flights:business_class_detail' 'Johannesburg' %}" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <img src="https://images.pexels.com/photos/259447/pexels-photo-259447.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Johannesburg" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">Johannesburg</h3>
+                    <p class="text-gray-600 text-sm">South Africa</p>
+                    <p class="text-blue-800 font-bold mt-2">from £1,199</p>
+                </div>
+            </a>
+            
+            <a href="{% url 'flights:business_class_detail' 'Brisbane' %}" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <img src="https://images.pexels.com/photos/995765/pexels-photo-995765.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Brisbane" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">Brisbane</h3>
+                    <p class="text-gray-600 text-sm">Australia</p>
+                    <p class="text-blue-800 font-bold mt-2">from £1,699</p>
+                </div>
+            </a>
+            
+            <a href="{% url 'flights:business_class_detail' 'Orlando' %}" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <img src="https://images.pexels.com/photos/442559/pexels-photo-442559.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Orlando" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">Orlando</h3>
+                    <p class="text-gray-600 text-sm">USA</p>
+                    <p class="text-blue-800 font-bold mt-2">from £1,399</p>
+                </div>
+            </a>
+            
+            <a href="{% url 'flights:business_class_detail' 'Perth' %}" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <img src="https://images.pexels.com/photos/995765/pexels-photo-995765.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Perth" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">Perth</h3>
+                    <p class="text-gray-600 text-sm">Australia</p>
+                    <p class="text-blue-800 font-bold mt-2">from £1,799</p>
+                </div>
+            </a>
+            
+            <a href="{% url 'flights:business_class_detail' 'Phuket' %}" class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <img src="https://images.pexels.com/photos/1007657/pexels-photo-1007657.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&fit=crop" alt="Phuket" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">Phuket</h3>
+                    <p class="text-gray-600 text-sm">Thailand</p>
+                    <p class="text-blue-800 font-bold mt-2">from £1,199</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="bg-gradient-to-r from-blue-800 to-blue-900 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold text-white mb-4">Ready to Experience Business Class?</h2>
+        <p class="text-xl text-blue-200 mb-8">Book your luxury flight today and enjoy the ultimate travel experience</p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button onclick="openModal('booking-modal')" class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Book Business Class
+            </button>
+            <a href="tel:07774" class="bg-white text-blue-800 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors">
+                Call 07774
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <!-- Company Info -->
+            <div>
+                <div class="flex items-center space-x-2 mb-6">
+                    <i data-lucide="plane" class="h-8 w-8 text-blue-400"></i>
+                    <span class="text-2xl font-bold">Elite Flights</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <a href="{% url 'flights:about' %}" class="block text-gray-300 hover:text-white transition-colors">About Us</a>
+                    <a href="{% url 'flights:terms' %}" class="block text-gray-300 hover:text-white transition-colors">Terms & Conditions</a>
+                    <a href="{% url 'flights:contact' %}" class="block text-gray-300 hover:text-white transition-colors">Contact Us</a>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="phone" class="h-5 w-5 text-blue-400"></i>
+                        <span>07774</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div>
+                <h3 class="text-xl font-bold mb-6">Your Money is Safe</h3>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-4 text-center">
+                        <i data-lucide="shield" class="h-8 w-8 text-blue-600 mx-auto mb-2"></i>
+                        <div class="text-gray-900 font-bold">ATOL PROTECTED</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full inline-block font-semibold">
+                            ✓ Your Money is Safe
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="mt-12 pt-8 border-t border-gray-700 text-center">
+            <p class="text-gray-400">
+                © Copyright 2025 Elite Flights. All Rights Reserved.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+    }
+    
+    // Modal functions
+    function openModal(modalId) {
+        document.getElementById(modalId).classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+    }
+    
+    // Booking form handling
+    function handleBookingForm(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        
+        // Here you would send the booking data to the server
+        console.log('Booking submitted:', Object.fromEntries(formData));
+        alert('Thank you for your booking request! We will contact you shortly.');
+        closeModal('booking-modal');
+    }
+</script>
+{% endblock %}

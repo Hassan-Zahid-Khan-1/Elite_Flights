@@ -1,0 +1,865 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+ <div class="max-w-7xl mx-auto px-4 py-3">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        
+        <!-- Logo -->
+        <div class="flex items-center justify-center md:justify-start space-x-3">
+            <img src="{% static 'logos/EF_b.png' %}" alt="Logo" class="h-12 w-auto">
+        </div>
+
+        <!-- Center Content -->
+        <div class="text-center md:flex-1">
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-blue-600 mb-1">
+                Flying Beyond Expectations
+            </h2>
+            <p class="text-xs sm:text-sm md:text-base text-gray-600">
+                We Are Open 24 Hours A Day, 7 Days A Week
+            </p>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="flex items-center justify-center md:justify-end space-x-2 text-blue-600">
+            <!-- Phone Icon -->
+            <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+
+                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <img src="{% static 'telephone.png' %}" alt="">
+                </svg> 
+            </div>
+            <span class="text-lg sm:text-xl md:text-2xl font-bold">
+                0207 177 8080
+            </span>
+        </div>
+    </div>
+</div>
+<!-- Navbar -->
+
+
+    <div class="max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 bg-blue-800 ">
+        <div class="flex justify-between items-center h-8">
+           
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 mx-auto">
+                <a href="{% url 'flights:home' %}" class="text-white hover:text-blue-800 transition-colors font-medium">Home</a>
+                
+                <!-- Flights Dropdown -->
+                <div class="relative dropdown">
+                    <a href="/flights"><button class="flex items-center space-x-1 text-white hover:text-blue-800 transition-colors font-medium">
+                        <span>Flights</span>
+                       
+                    </button></a>
+                    
+            
+                </div>
+                
+                <!-- Business Class Flights Dropdown -->
+                <div class="relative dropdown">
+                    <button class="flex items-center space-x-1 text-white hover:text-blue-800 transition-colors font-medium">
+                        <span>Business Class Flights</span>
+                        <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                    </button>
+                    
+                    <div class="dropdown-menu absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 z-10">
+                        {% for destination in business_destinations %}
+                        <a href="{% url 'flights:business_class_detail' destination %}" class="block px-4 py-2 text-gray-700 hover:bg-blue-50">{{ destination }}</a>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <a href="{% url 'flights:hotels' %}" class="text-white hover:text-blue-800 transition-colors font-medium">Hotels</a>
+                <a href="#Holidays" class="text-white hover:text-blue-800 transition-colors font-medium">Holidays</a>
+                <a href="{% url 'flights:terms' %}" class="text-white hover:text-blue-800 transition-colors font-medium">Terms & Conditions</a>
+                <a href="{% url 'flights:about' %}" class="text-white hover:text-blue-800 transition-colors font-medium">About Us</a>
+                <a href="{% url 'flights:contact' %}" class="text-white hover:text-blue-800 transition-colors font-medium">Contact Us</a>
+
+                
+            </div>
+
+            <!-- Mobile menu button -->
+            <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-md text-white hover:text-blue-800">
+                <i data-lucide="menu" class="h-6 w-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden py-4 border-t border-gray-200">
+            <div class="flex flex-col space-y-4">
+                <a href="{% url 'flights:home' %}" class="text-white hover:text-blue-800 transition-colors font-medium">Home</a>
+                
+                <!-- Mobile Flights Menu -->
+                <div class="space-y-2">
+                    <a href="/flights"><span class="text-white font-semibold">Flights</span></a>
+                    
+                </div>
+                
+                <!-- Mobile Business Class Menu -->
+                <div class="space-y-2">
+                    <span class="text-white font-semibold">Business Class Flights</span>
+                    {% comment %} <div class="pl-4 space-y-2">
+                        {% for destination in business_destinations %}
+                        <a href="{% url 'flights:business_class_detail' destination %}" class="block text-white hover:text-blue-800 transition-colors">{{ destination }}</a>
+                        {% endfor %}
+                    </div> {% endcomment %}
+                </div>
+                
+                <a href="{% url 'flights:hotels' %}" class="text-white hover:text-blue-800 transition-colors font-medium">Hotels</a>
+                <a href="#Holidays" class="text-white hover:text-blue-800 transition-colors font-medium">Holidays</a>
+                <a href="{% url 'flights:terms' %}" class="text-white hover:text-blue-800 transition-colors font-medium">Terms & Conditions</a>
+                <a href="{% url 'flights:about' %}" class="text-white hover:text-blue-800 transition-colors font-medium">About Us</a>
+                <a href="{% url 'flights:contact' %}" class="text-white hover:text-blue-800 transition-colors font-medium">Contact Us</a>
+                
+            </div>
+        </div>
+    </div>
+</nav>
+
+ 
+    <div class="max-w-6xl mx-auto space-y-6 mt-4">
+        <!-- Top Section with Price and Promotional Banner -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <!-- Lowest Airfare Card -->
+            <div class="lg:col-span-3">
+                <div class="bg-white rounded-lg border border-gray-200 p-6 h-full">
+                    <p class="text-sm text-gray-600 mb-2">Lowest airfare searched</p>
+                    <div class="text-4xl font-bold text-gray-900 mb-1">
+                        £523<span class="text-2xl">.32</span>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Cheapest ticket searched for Ghana during <span class="font-semibold">September 2025</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- British Airways Promotional Banner -->
+            <div class="lg:col-span-6 ">
+                <div class="bg-red-700 rounded-lg text-white p-6 h-full flex flex-col justify-center relative overflow-hidden">
+                    <!-- Book Now Pay Later Badge -->
+                    <div class="absolute top-4 left-4 bg-white text-ba-red px-3 py-1 rounded-full text-xs font-semibold">
+                        📅 Book Now, Pay Later
+                    </div>
+                    
+                    <!-- British Airways Logo Area -->
+                    <div class="absolute top-4 right-4 text-white ">
+                        <div class="text-xs font-bold">BRITISH</div>
+                        <div class="text-xs font-bold">AIRWAYS ✈️</div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-2">Ghana</h2>
+                        <div class="text-2xl md:text-3xl font-bold">
+                            fr-<span class="text-4xl md:text-5xl">£587.48</span>
+                        </div>
+                        <p class="text-lg mt-4 font-semibold">November 2025 Onward</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Cards -->
+            <div class="lg:col-span-3 space-y-4">
+                <!-- Trustpilot Card -->
+                <div class="bg-white rounded-lg border border-gray-200 p-4 text-center">
+                    <div class="text-trustpilot-green text-2xl mb-1">⭐</div>
+                    <div class="font-bold text-sm mb-1">Trustpilot</div>
+                    <div class="text-2xl font-bold text-gray-900">4.8</div>
+                    <div class="text-xs text-gray-600 mb-2">Excellent</div>
+                    <div class="flex justify-center mb-2">
+                        <div class="flex text-trustpilot-green text-xs">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <div class="text-xs text-gray-600">Reviews 10,816</div>
+                    <div class="text-xs text-trustpilot-green font-semibold mt-1">
+                        ✓ VERIFIED COMPANY
+                    </div>
+                </div>
+
+                <!-- Google Reviews Card -->
+                <div class="bg-white rounded-lg border border-gray-200 p-4 text-center">
+                    <div class="text-2xl mb-1">
+                        <span class="text-blue-500">G</span><span class="text-red-500">o</span><span class="text-yellow-500">o</span><span class="text-blue-500">g</span><span class="text-green-500">l</span><span class="text-red-500">e</span>
+                    </div>
+                    <div class="font-bold text-sm mb-1">Reviews</div>
+                    <div class="text-2xl font-bold text-gray-900">4.7</div>
+                    <div class="text-xs text-gray-600 mb-2">Excellent</div>
+                    <div class="flex justify-center mb-2">
+                        <div class="flex text-yellow-400 text-xs">
+                            ★★★★★
+                        </div>
+                    </div>
+                    <div class="text-xs text-gray-600">Reviews 827</div>
+                    <div class="text-xs text-green-600 font-semibold mt-1">
+                        ✓ VERIFIED COMPANY
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Action Banner -->
+        <div class="grid grid-cols-1 md:grid-cols-12 rounded-lg overflow-hidden shadow-lg">
+            <!-- Book Now Pay Later Section -->
+            <div class="md:col-span-3 bg-blue-600 text-white p-6 flex items-center justify-center">
+                <div class="text-center">
+                    <div class="text-3xl mb-2">📷</div>
+                    <div class="font-bold text-lg leading-tight">
+                        BOOK<br>NOW PAY<br>LATER
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Message Section -->
+            <div class="md:col-span-6 bg-slate-800 text-white p-6 flex items-center">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-green-500 rounded-full p-2 flex-shrink-0">
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold italic mb-1">Watched the Fare to Ghana Go Up Again?</h3>
+                        <p class="text-gray-300">Stop letting prices play games with your wallet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Small Deposit Section -->
+            <div class="md:col-span-3 bg-orange-700 text-white p-6 flex items-center justify-center">
+                <div class="text-center">
+                    <div class="text-sm mb-1">Lock in your booking with a</div>
+                    <div class="font-bold text-2xl leading-tight">
+                        Small<br>Deposit
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- Header Section -->
+    <div class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-900">
+                    Cheap one-way & return flights to Ghana
+                </h1>
+                
+                <!-- Rating Badge -->
+                <div class="flex items-center bg-gradient-to-r from-yellow-400 to-blue-600 rounded-full px-4 py-2 text-white font-semibold shadow-lg">
+                    <div class="bg-yellow-400 text-blue-900 rounded-full w-8 h-8 flex items-center justify-center font-bold text-lg mr-3">
+                        5
+                    </div>
+                    <div class="text-sm">
+                        <div class="text-yellow-100">OUT OF</div>
+                        <div class="text-2xl font-bold">10</div>
+                    </div>
+                    <div class="ml-3 text-sm">
+                        <div>ghanaians prefer to <strong>book</strong> flights</div>
+                        <div>with <strong>travelhouseuk</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flight Results Grid -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- TAP Portugal Flight Card -->
+            <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+                <div class="flex items-center justify-between p-4 border-b border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm font-medium">return</span>
+                        <span class="text-sm text-gray-600">Deal found: 09/17</span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-tap-green rounded-lg flex items-center justify-center">
+                                <span class="text-white font-bold text-lg">TP</span>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">TAP Portugal</div>
+                                <div class="flex items-center gap-2 text-gray-600">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12l-2-2m0 0l2-2m-2 2h8m-8 0H2"></path>
+                                    </svg>
+                                    <span class="font-semibold">LHR - ACC</span>
+                                </div>
+                                <div class="text-sm text-gray-500">Heathrow to Accra</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold text-gray-900">£ 523<span class="text-lg">.32</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="font-semibold text-gray-900 mb-1">30 Oct - 07 Nov</div>
+                        <div class="text-sm text-gray-500">Travelling Dates</div>
+                    </div>
+                    
+                    <button class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-3 px-4 rounded-lg transition-colors">
+                        Pick Dates
+                    </button>
+                </div>
+            </div>
+
+            <!-- Royal Air Maroc Flight Card -->
+            <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+                <div class="flex items-center justify-between p-4 border-b border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm font-medium">return</span>
+                        <span class="text-sm text-gray-600">Deal found: 09/16</span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-royal-red rounded-lg flex items-center justify-center">
+                                <span class="text-white font-bold text-lg">AT</span>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">Royal Air Maroc</div>
+                                <div class="flex items-center gap-2 text-gray-600">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12l-2-2m0 0l2-2m-2 2h8m-8 0H2"></path>
+                                    </svg>
+                                    <span class="font-semibold">LGW - ACC</span>
+                                </div>
+                                <div class="text-sm text-gray-500">Gatwick to Accra</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold text-gray-900">£ 559<span class="text-lg">.28</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="font-semibold text-gray-900 mb-1">02 Oct - 01 Nov</div>
+                        <div class="text-sm text-gray-500">Travelling Dates</div>
+                    </div>
+                    
+                    <button class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-3 px-4 rounded-lg transition-colors">
+                        Pick Dates
+                    </button>
+                </div>
+            </div>
+
+            <!-- ITA Airways Flight Card -->
+            <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+                <div class="flex items-center justify-between p-4 border-b border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm font-medium">return</span>
+                        <span class="text-sm text-gray-600">Deal found: 09/19</span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-ita-blue rounded-lg flex items-center justify-center">
+                                <span class="text-white font-bold text-lg">AZ</span>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">ITA Airways</div>
+                                <div class="flex items-center gap-2 text-gray-600">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12l-2-2m0 0l2-2m-2 2h8m-8 0H2"></path>
+                                    </svg>
+                                    <span class="font-semibold">LCY - ACC</span>
+                                </div>
+                                <div class="text-sm text-gray-500">London City to Accra</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold text-gray-900">£ 569<span class="text-lg">.89</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="font-semibold text-gray-900 mb-1">13 Oct - 17 Nov</div>
+                        <div class="text-sm text-gray-500">Travelling Dates</div>
+                    </div>
+                    
+                    <button class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-3 px-4 rounded-lg transition-colors">
+                        Pick Dates
+                    </button>
+                </div>
+            </div>
+
+            <!-- British Airways Flight Card -->
+            <div class="bg-white rounded-lg shadow-md border border-gray-200 overflow-hidden">
+                <div class="flex items-center justify-between p-4 border-b border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-gray-700 text-white px-3 py-1 rounded-full text-sm font-medium">return</span>
+                        <span class="text-sm text-gray-600">Deal found: 09/14</span>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-ba-red rounded-lg flex items-center justify-center">
+                                <span class="text-white font-bold text-lg">BA</span>
+                            </div>
+                            <div>
+                                <div class="text-sm text-gray-500 mb-1">British Airways</div>
+                                <div class="flex items-center gap-2 text-gray-600">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12l-2-2m0 0l2-2m-2 2h8m-8 0H2"></path>
+                                    </svg>
+                                    <span class="font-semibold">LGW - ACC</span>
+                                </div>
+                                <div class="text-sm text-gray-500">Gatwick to Accra</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold text-gray-900">£ 598<span class="text-lg">.28</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="font-semibold text-gray-900 mb-1">02 Oct - 01 Nov</div>
+                        <div class="text-sm text-gray-500">Travelling Dates</div>
+                    </div>
+                    
+                    <button class="w-full bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold py-3 px-4 rounded-lg transition-colors">
+                        Pick Dates
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bottom CTA Section -->
+    <div class="bg-white border-t border-gray-200 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">Find Your Perfect Flight to Ghana</h2>
+                <p class="text-gray-600 mb-6">Compare prices from multiple airlines and book with confidence</p>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors">
+                    Search More Flights
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+<div class="bg-white">
+    <!-- Container -->
+  <div class="max-w-6xl mx-auto p-6 bg-white">
+
+    <!-- Airlines Section -->
+    <section class="mb-10">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-4 text-gray-900">
+        Airlines that operate flights to Ghana?
+      </h2>
+      <ul class="list-disc list-inside space-y-2 text-lg">
+        <li>British Airways (BA)</li>
+        <li>Royal Air Maroc (AT)</li>
+        <li>KLM (KL)</li>
+        <li>Emirates (EK)</li>
+        <li>Kenya Airways (KQ)</li>
+        <li>Ethiopian Airlines</li>
+      </ul>
+    </section>
+
+    <!-- Average Price Section -->
+    <section class="mb-10">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-4 text-gray-900">
+        Average flight prices for flights to Ghana from the UK
+      </h2>
+      <p class="text-base md:text-lg text-gray-700">
+        The average price for a flight ticket to Ghana is 
+        <span class="font-semibold text-indigo-600">£529</span> during the low season 
+        considering ticket prices of all airlines flying from London. The fares are 
+        ever-changing so always check the latest flight prices to Ghana by calling us at 
+        <a href="tel:02031372316" class="text-indigo-600 underline">020 3137 2316</a> 
+        or drop a message on Whatsapp to get a call back from our travel agents.
+      </p>
+    </section>
+
+    <!-- BNPL Section -->
+    <section>
+      <h2 class="text-2xl md:text-3xl font-semibold mb-4 text-gray-900">
+        If Travelhouseuk offers flights to Ghana with (BNPL) Buy now pay later?
+      </h2>
+    </section>
+
+  </div>
+
+
+
+
+  <!-- Container -->
+  <div class="max-w-6xl mx-auto p-6">
+
+    <!-- Intro Paragraph -->
+    <section class="mb-8">
+      <p class="text-base md:text-lg text-gray-700">
+        You can book flights to any destination worldwide with Travelhouseuk by opting for buy now pay later flights.
+        Travelhouseuk offers a convenient instalment plan for Ghana flights from the UK. You can initiate the process by
+        speaking to our agents. Once you have selected the flight and travel dates, please reserve your seat by paying
+        at least <span class="font-semibold text-indigo-600">£25</span> to confirm your booking with us. Later, you can
+        settle the remaining amount in easy monthly instalments before your departure date.
+      </p>
+    </section>
+
+    <!-- Flight Duration Section -->
+    <section class="mb-10">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-4 text-gray-900">
+        How long is the flight to Ghana from London?
+      </h2>
+      <ul class="list-disc list-inside space-y-2 text-base md:text-lg">
+        <li>
+          <a href="#" class="text-indigo-600 underline">British Airways flight to Accra</a> :
+          6 hours and 55 minutes
+        </li>
+        <li>London to Accra Flights via Casablanca: 10 hours and 10 minutes</li>
+        <li>London Heathrow to Accra with Emirates: 16 hours and 45 minutes</li>
+        <li>Flying with Tap Portugal, London to Ghana via Lisbon/Porto: 9 hours and 35 minutes</li>
+      </ul>
+    </section>
+
+    <!-- Direct Flight Section -->
+    <section class="mb-10">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-4 text-gray-900">
+        Is there any direct flight to Ghana from London?
+      </h2>
+      <p class="text-base md:text-lg text-gray-700">
+        British Airways is the only airline operating direct flights to Ghana from London. It operates daily flights from
+        London Heathrow to Accra.
+      </p>
+    </section>
+
+    <!-- Booking Section -->
+    <section>
+      <h2 class="text-2xl md:text-3xl font-semibold mb-4 text-gray-900">
+        How do I book a flight to Ghana with Travelhouseuk?
+      </h2>
+    </section>
+
+  </div>
+ <!-- Container -->
+  <div class="max-w-6xl mx-auto p-6">
+
+    <!-- Booking Info -->
+    <section class="mb-8">
+      <p class="text-base md:text-lg text-gray-700">
+        By merely dialing our reservation hotline 
+        <a href="tel:02031372316" class="text-indigo-600 underline">(020 3137 2316)</a>, 
+        which will put you through to our available travel agent. Your agent will answer all your questions and assist you throughout the booking process. Track and compare prices with different airlines on different dates, if you are flexible. Payment will be collected either through bank transfer or card. You can choose to pay for your flights in instalments as well.
+      </p>
+      <p class="mt-4 text-base md:text-lg text-gray-700">
+        Alternatively, you can leave a query on our Facebook and our travel expert will get back to you.
+      </p>
+    </section>
+
+    <!-- Early Booking Section -->
+    <section class="mb-10">
+      <h2 class="text-2xl md:text-3xl font-semibold mb-4 text-gray-900">
+        How early should I book, if looking for a better flight deal for Ghana?
+      </h2>
+      <p class="text-base md:text-lg text-gray-700">
+        For those looking for a cheap flight to Ghana, the best advice would be to book at least six weeks earlier your departure date.
+        The school holidays, Christmas and new year is the high season making flights expensive as compared to the rest of the year.
+        As the festive season fast approaches, the ticket price can rise at breakneck speeds. If you are a budget-savvy traveller, then
+        offseason is best for booking your flight preferably in May, June, September and October. You can avoid the hassle and use the
+        expertise of our travel agents to find the cheapest flights.
+      </p>
+    </section>
+
+    <!-- Cheapest Flight Section -->
+    <section>
+      <h2 class="text-2xl md:text-3xl font-semibold mb-4 text-gray-900">
+        How much is the cheapest flight to Ghana from the UK?
+      </h2>
+      <p class="text-base md:text-lg text-gray-700">
+        The cheapest flight to Ghana from the UK is found to be 
+        <span class="font-semibold text-indigo-600">£529</span>, which is clearly the off-peak season to travel. Airfares appear to be fluctuating due to various factors throughout the year. Thereby, we advise checking the latest prices at the time of booking.
+      </p>
+    </section>
+
+  </div>
+
+
+
+  </div>
+
+
+
+  <div class="max-w-7xl mx-auto space-y-12 mt-6">
+        
+        <!-- Flight destinations in Ghana -->
+        <section class="bg-white rounded-lg p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-gray-200 rounded flex items-center justify-center">
+                    <svg class="w-5 h-5 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
+                    </svg>
+                </div>
+                <h2 class="text-xl md:text-2xl font-medium text-gray-800">Flight destinations in Ghana</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                    Flights to Accra
+                </a>
+                <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                    Flights to Kumasi
+                </a>
+            </div>
+        </section>
+
+        <!-- Most travelled countries in Africa -->
+        <section class="bg-white rounded-lg p-6 shadow-sm">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-8 h-8 bg-gray-200 rounded flex items-center justify-center">
+                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <h2 class="text-xl md:text-2xl font-medium text-gray-800">Most travelled countries in Africa</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                    Flights to Kenya
+                </a>
+                <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                    Flights to Tanzania
+                </a>
+                <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                    Flights to Botswana
+                </a>
+                <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                    Flights to Ethiopia
+                </a>
+                <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                    Flights to Uganda
+                </a>
+                <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                    Flights to Gambia
+                </a>
+                <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                    Flights to Angola
+                </a>
+                <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                    Flights to Rwanda
+                </a>
+                <a href="#" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                    Flights to Eritrea
+                </a>
+            </div>
+        </section>
+        
+    </div>
+    
+
+
+
+     <div class="max-w-6xl mx-auto mt-6 bg-white">
+        <!-- Newsletter Subscription Section -->
+        <div class="relative bg-slate-700 rounded-lg p-6 md:p-8 lg:p-10">
+            <!-- Envelope Icon -->
+            <div class="absolute -top-6 left-6">
+                <div class="w-16 h-12 bg-yellow-400 transform rotate-12 rounded-sm shadow-lg flex items-center justify-center">
+                    <svg class="w-8 h-6 text-yellow-600" fill="currentColor" viewBox="0 0 20 16">
+                        <path d="M18 0H2C0.9 0 0 0.9 0 2v12c0 1.1 0.9 2 2 2h16c1.1 0 2-0.9 2-2V2c0-1.1-0.9-2-2-2zM18 4l-8 5L2 4V2l8 5 8-5v2z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Content Container -->
+            <div class="pt-8 md:pt-4">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <!-- Text Content -->
+                    <div class="flex-shrink-0">
+                        <h2 class="text-white text-2xl md:text-3xl font-bold mb-2">
+                            Subscribe to Newsletter
+                        </h2>
+                        <p class="text-gray-300 text-sm md:text-base">
+                            Get the best and latest deals
+                        </p>
+                    </div>
+
+                    <!-- Form -->
+                    <div class="flex flex-col sm:flex-row gap-3 lg:flex-1 lg:max-w-2xl lg:ml-8">
+                        <input 
+                            type="text" 
+                            placeholder="Your name?" 
+                            class="flex-1 px-4 py-3 rounded-lg border-0 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-yellow-400 focus:outline-none"
+                        >
+                        <input 
+                            type="email" 
+                            placeholder="Email?" 
+                            class="flex-1 px-4 py-3 rounded-lg border-0 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-yellow-400 focus:outline-none"
+                        >
+                        <button class="bg-yellow-400 hover:bg-yellow-500 text-gray-800 font-semibold px-6 py-3 rounded-lg transition-colors duration-200 whitespace-nowrap">
+                            Sign Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fine Print -->
+        <div class="mt-6 text-xs text-gray-600 leading-relaxed max-w-4xl">
+            <p>
+                Flights and flight-inclusive holidays on this website are financially protected by the ATOL scheme. However some are not and at time of booking you confirm what protection is applicable. This website is a part of Moresand Ltd (registration no. 02114691) T/A Travelhouseuk registered in England and wales . Office , 12 Stephen Mews, London W1T 1AH. All bookings protected under the ATOL scheme will receive an ATOL certificate. In cases where a part payment is made that flight booking is ATOL protected. In some cases a certificate does not indicate all the trip segments - this means the omitted parts are not ATOL protected). Please refer to our booking conditions for further information please visit 
+                <a href="#" class="text-blue-600 hover:text-blue-800 underline">www.atol.org.uk/ATOLCertificate</a>
+            </p>
+        </div>
+    </div>
+
+
+
+    <footer class="bg-slate-800 text-white mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Main footer content -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+                
+                <!-- Company Info Section -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 mb-6">
+                            <img src="{% static 'logos/EF_w.png' %}" alt="travelhouseUK Logo" class="h-12 w-auto">
+                        {% comment %} <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                            <span class="text-slate-700 font-bold text-lg">th</span>
+                        </div> {% endcomment %}
+                       
+                        {% comment %} <h3 class="text-xl font-semibold">travelhouseUK</h3> {% endcomment %}
+                    </div>
+                    
+                    <nav class="space-y-2">
+                        <a href="#" class="block text-gray-300 hover:text-white transition-colors duration-200">About Us</a>
+                        <a href="#" class="block text-gray-300 hover:text-white transition-colors duration-200">Booking Conditions</a>
+                        <a href="#" class="block text-gray-300 hover:text-white transition-colors duration-200">Privacy Policy</a>
+                        <a href="#" class="block text-gray-300 hover:text-white transition-colors duration-200">ATOL Certificate</a>
+                        <a href="#" class="block text-gray-300 hover:text-white transition-colors duration-200">IATA Certificate</a>
+                        <a href="#" class="block text-gray-300 hover:text-white transition-colors duration-200">FAQs</a>
+                        <a href="#" class="block text-gray-300 hover:text-white transition-colors duration-200">Contact Us</a>
+                    </nav>
+                </div>
+                
+                <!-- Contact Information Section -->
+                <div class="space-y-6 mt-16" >
+                    <!-- Phone Contact -->
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-slate-700" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 text-sm">Reservation and Booking</p>
+                            <p class="text-white font-semibold text-lg">0207-177-8080</p>
+                        </div>
+                    </div>
+                    
+                    <!-- WhatsApp Contact -->
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-slate-700" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-gray-300 text-sm">SMS / Whatsapp</p>
+                            <p class="text-white font-semibold text-lg">0207-177-8080</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Address -->
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <svg class="w-4 h-4 text-slate-700" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-white">495 Coventry Road, Small Heath, Birmingham, B10 0JS</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Money Safe Section -->
+                <div class="lg:col-span-1">
+                    <div class="bg-gray-100 rounded-sm px-8 text-center">
+                        {% comment %} <h4 class="text-gray-800 text-xl font-semibold ">Your Money is Safe</h4> {% endcomment %}
+                        
+                        <div class="flex items-center justify-center  ">
+
+                            <img  src="{% static "Footer_image\F.png" %}" alt="" style="width: full; height: 225px; margin: 10px;">
+                            <!-- IATA Logo -->
+                            {% comment %} <div class="bg-blue-900 text-white px-3 py-2 rounded text-sm font-bold">
+                                IATA
+                                <div class="text-xs">91224652</div>
+                            </div>
+                             {% endcomment %}
+                            <!-- ABTA Logo -->
+                            {% comment %} <div class="bg-blue-600 text-white px-3 py-2 rounded text-sm font-bold">
+                                ABTA
+                                <div class="text-xs">No. P7134</div>
+                            </div> {% endcomment %}
+                            
+                            <!-- Additional certification badge -->
+                            {% comment %} <div class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center">
+                                <span class="text-white text-xs font-bold">✓</span>
+                            </div> {% endcomment %}
+                        </div>
+                        
+                        {% comment %} <p class="text-gray-600 text-sm leading-relaxed">
+                            TravelhouseUK is a trading name of Moresand LTD, who are accredited by IATA.
+                        </p> {% endcomment %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright Section -->
+           
+        </div>
+        
+       
+    </footer>
+     <div class="text-center relative py-4">
+                <p class=" text-sm">
+                    © Copyright 2025 
+                    <a href="#" class="text-blue-400 hover:text-blue-300 transition-colors duration-200">Elite Flights</a>. 
+                    All Rights Reserved.
+                </p>
+            </div>
+
+            <script>
+    // Trip type toggle functionality
+    function setTripType(type) {
+        const returnBtn = document.getElementById('return-btn');
+        const onewayBtn = document.getElementById('oneway-btn');
+        const returnDateField = document.getElementById('return-date-field');
+        
+        if (type === 'return') {
+            returnBtn.className = 'px-4 py-2 rounded-lg font-medium transition-colors bg-blue-800 text-white';
+            onewayBtn.className = 'px-4 py-2 rounded-lg font-medium transition-colors bg-white text-gray-700 hover:bg-gray-100';
+            returnDateField.classList.remove('hidden');
+        } else {
+            onewayBtn.className = 'px-4 py-2 rounded-lg font-medium transition-colors bg-blue-800 text-white';
+            returnBtn.className = 'px-4 py-2 rounded-lg font-medium transition-colors bg-white text-gray-700 hover:bg-gray-100';
+            returnDateField.classList.add('hidden');
+        }
+    }
+</script>
+{% endblock content%}

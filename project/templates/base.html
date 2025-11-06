@@ -1,0 +1,216 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>{% block title %}Elite Flights - Your Trusted Travel Agent{% endblock %}</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    
+    
+    <!-- Custom CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    <style>
+        /* Custom animations and styles */
+        .fade-in {
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+        }
+        
+        .carousel-container {
+            overflow: hidden;
+        }
+        
+        .carousel-track {
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        /* Dropdown styles */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        
+        .dropdown-menu {
+            display: none;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    {% block content %}
+    {% endblock %}
+    
+
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Dropdown toggle
+        function toggleDropdown() {
+            const dropdown = document.getElementById('dropdown-menu');
+            dropdown.classList.toggle('hidden');
+        }
+        
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('show');
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        // Flight search form handling
+        function handleFlightSearch(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            // Here you would typically send the data to the server
+            console.log('Flight search submitted:', Object.fromEntries(formData));
+            alert('Flight search functionality would be implemented here!');
+        }
+        
+        // Booking form handling
+        function handleBookingForm(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            // Here you would send the booking data to the server
+            console.log('Booking submitted:', Object.fromEntries(formData));
+            alert('Thank you for your booking request! We will contact you shortly.');
+            closeModal('booking-modal');
+        }
+        
+        // Carousel functionality
+        let currentSlide = 0;
+        
+        function nextSlide() {
+            const carousel = document.getElementById('deals-carousel');
+            const slides = carousel.children;
+            const totalSlides = Math.ceil(slides.length / 3);
+            
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+        
+        function prevSlide() {
+            const carousel = document.getElementById('deals-carousel');
+            const slides = carousel.children;
+            const totalSlides = Math.ceil(slides.length / 3);
+            
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+        
+        function updateCarousel() {
+            const carousel = document.getElementById('deals-carousel');
+            carousel.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+        
+        // Tab switching for popular destinations
+        function switchTab(continent) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('bg-blue-800', 'text-white', 'shadow-lg');
+                button.classList.add('bg-white', 'text-gray-700', 'hover:bg-blue-50', 'shadow-md');
+            });
+            
+            // Show selected tab content
+            document.getElementById(`tab-${continent.toLowerCase().replace(' ', '-')}`).classList.remove('hidden');
+            
+            // Add active class to selected tab
+            document.querySelector(`[onclick="switchTab('${continent}')"]`).classList.remove('bg-white', 'text-gray-700', 'hover:bg-blue-50', 'shadow-md');
+            document.querySelector(`[onclick="switchTab('${continent}')"]`).classList.add('bg-blue-800', 'text-white', 'shadow-lg');
+        }
+        
+        // Region toggle for flight deals
+        function toggleRegion(region) {
+            const content = document.getElementById(`region-${region.toLowerCase().replace(' ', '-')}`);
+            const icon = document.getElementById(`icon-${region.toLowerCase().replace(' ', '-')}`);
+            
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('dropdown-menu');
+            const dropdownButton = document.querySelector('[onclick="toggleDropdown()"]');
+            
+            if (!dropdown.contains(event.target) && !dropdownButton.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Business Class to {{ destination.name }} - Elite Flights{% endblock %}
+
+{% block content %}
+<!-- Similar structure to destination_detail.html but focused on business class -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+    <!-- Top bar with mobile number -->
+    <div class="bg-blue-800 text-white py-2">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-end">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="phone" class="h-4 w-4"></i>
+                    <span class="text-sm font-medium">Call us: 07774</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <a href="{% url 'flights:home' %}" class="flex items-center space-x-2">
+                    <i data-lucide="plane" class="h-8 w-8 text-blue-800"></i>
+                    <span class="text-2xl font-bold text-blue-800">Elite Flights</span>
+                </a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="{% url 'flights:home' %}" class="text-gray-700 hover:text-blue-800 transition-colors font-medium">Home</a>
+                <a href="{% url 'flights:business_class' %}" class="text-blue-800 font-medium">Business Class Flights</a>
+                
+                <button onclick="openModal('booking-modal')" class="bg-blue-800 text-white px-6 py-2 rounded-lg hover:bg-blue-900 transition-colors font-medium">
+                    Book Now
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Booking Modal -->
+<div id="booking-modal" class="modal">
+    <div class="modal-content">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Book Business Class to {{ destination.name }}</h2>
+            <button onclick="closeModal('booking-modal')" class="text-gray-500 hover:text-gray-700">
+                <i data-lucide="x" class="h-6 w-6"></i>
+            </button>
+        </div>
+        
+        <form onsubmit="handleBookingForm(event)" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" name="full_name" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                    <input type="tel" name="phone" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Destination</label>
+                    <input type="text" name="destination" value="{{ destination.name }} - Business Class" readonly class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-100">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Departure Date</label>
+                    <input type="date" name="departure_date" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Return Date</label>
+                    <input type="date" name="return_date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Passengers</label>
+                    <select name="passengers" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option>1 Adult</option>
+                        <option>2 Adults</option>
+                        <option>3 Adults</option>
+                        <option>4 Adults</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Class</label>
+                    <select name="class" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option selected>Business</option>
+                        <option>First Class</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="flex gap-4 pt-4">
+                <button type="button" onclick="closeModal('booking-modal')" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-400 transition-colors">
+                    Cancel
+                </button>
+                <button type="submit" class="flex-1 bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                    Submit Booking Request
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<div class="relative h-[50vh] min-h-[400px] bg-cover bg-center bg-no-repeat" 
+     style="background-image: url('{{ destination.image_url }}');">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    
+    <div class="relative z-10 h-full flex items-center justify-center">
+        <div class="text-center text-white max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">
+                Business Class to {{ destination.name }}
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-200">
+                Experience luxury and comfort on your journey
+            </p>
+            
+            <button onclick="openModal('booking-modal')" class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg">
+                Book Business Class Now
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Business Class Features for this destination -->
+<div class="bg-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-6">
+                    Business Class Features to {{ destination.name }}
+                </h2>
+                
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-100 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="armchair" class="h-6 w-6 text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Lie-Flat Seats</h3>
+                            <p class="text-gray-600">Enjoy fully reclining seats that convert to comfortable beds, perfect for long-haul flights to {{ destination.name }}.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="bg-green-100 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="utensils" class="h-6 w-6 text-green-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Gourmet Dining</h3>
+                            <p class="text-gray-600">Savor chef-prepared meals with premium wine selection, featuring local cuisine inspired by your destination.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="bg-orange-100 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="wifi" class="h-6 w-6 text-orange-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Premium Amenities</h3>
+                            <p class="text-gray-600">Stay connected with high-speed WiFi, enjoy the latest entertainment, and relax with luxury amenity kits.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <div class="bg-purple-100 rounded-full w-12 h-12 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="star" class="h-6 w-6 text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Priority Service</h3>
+                            <p class="text-gray-600">Enjoy priority check-in, boarding, and baggage handling for a seamless travel experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-xl p-8 text-white">
+                <h3 class="text-2xl font-bold mb-6">Book Your Business Class Flight</h3>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex justify-between items-center">
+                        <span>London → {{ destination.name }}</span>
+                        <span class="font-bold">Business Class</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>Starting from</span>
+                        <span class="text-3xl font-bold">£1,299</span>
+                    </div>
+                </div>
+                
+                <button onclick="openModal('booking-modal')" class="w-full bg-white text-blue-800 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors mb-4">
+                    Book Now
+                </button>
+                
+                <div class="text-center">
+                    <p class="text-blue-200 text-sm">Or call us at</p>
+                    <p class="text-2xl font-bold">07774</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <!-- Company Info -->
+            <div>
+                <div class="flex items-center space-x-2 mb-6">
+                    <i data-lucide="plane" class="h-8 w-8 text-blue-400"></i>
+                    <span class="text-2xl font-bold">Elite Flights</span>
+                </div>
+                
+                <div class="space-y-3">
+                    <a href="{% url 'flights:about' %}" class="block text-gray-300 hover:text-white transition-colors">About Us</a>
+                    <a href="{% url 'flights:terms' %}" class="block text-gray-300 hover:text-white transition-colors">Terms & Conditions</a>
+                    <a href="{% url 'flights:contact' %}" class="block text-gray-300 hover:text-white transition-colors">Contact Us</a>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h3 class="text-xl font-bold mb-6">Contact Information</h3>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="phone" class="h-5 w-5 text-blue-400"></i>
+                        <span>07774</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div>
+                <h3 class="text-xl font-bold mb-6">Your Money is Safe</h3>
+                
+                <div class="space-y-6">
+                    <div class="bg-white rounded-lg p-4 text-center">
+                        <i data-lucide="shield" class="h-8 w-8 text-blue-600 mx-auto mb-2"></i>
+                        <div class="text-gray-900 font-bold">ATOL PROTECTED</div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-green-100 text-green-800 px-4 py-2 rounded-full inline-block font-semibold">
+                            ✓ Your Money is Safe
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="mt-12 pt-8 border-t border-gray-700 text-center">
+            <p class="text-gray-400">
+                © Copyright 2025 Elite Flights. All Rights Reserved.
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Modal functions
+    function openModal(modalId) {
+        document.getElementById(modalId).classList.add('show');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('show');
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+    }
+    
+    // Booking form handling
+    function handleBookingForm(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        
+        // Here you would send the booking data to the server
+        console.log('Booking submitted:', Object.fromEntries(formData));
+        alert('Thank you for your booking request! We will contact you shortly.');
+        closeModal('booking-modal');
+    }
+</script>
+{% endblock %}

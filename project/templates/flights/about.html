@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - Elite Flights{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-4xl font-bold text-gray-900 mb-8">About Elite Flights</h1>
+        
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <div class="prose prose-lg max-w-none">
+                <h2>Your Trusted Travel Partner</h2>
+                <p>Elite Flights is your premier travel agency, dedicated to providing exceptional flight booking services and travel experiences. With years of experience in the travel industry, we pride ourselves on offering competitive prices, excellent customer service, and secure booking options.</p>
+                
+                <h2>Why Choose Elite Flights?</h2>
+                <ul>
+                    <li><strong>ATOL Protected:</strong> Your money is safe with our ATOL certification</li>
+                    <li><strong>Flexible Payments:</strong> Book now, pay later options available</li>
+                    <li><strong>Expert Service:</strong> Professional travel consultants ready to help</li>
+                    <li><strong>Competitive Prices:</strong> Best deals on flights worldwide</li>
+                    <li><strong>24/7 Support:</strong> Customer support when you need it</li>
+                </ul>
+                
+                <h2>Our Services</h2>
+                <p>We offer a comprehensive range of travel services including:</p>
+                <ul>
+                    <li>Economy and Business Class flights</li>
+                    <li>Last-minute deals</li>
+                    <li>Umrah packages</li>
+                    <li>Group bookings</li>
+                    <li>Travel insurance</li>
+                </ul>
+                
+                <h2>Contact Us</h2>
+                <p>Ready to book your next adventure? Contact our friendly team at <strong>07774</strong> or use our online booking system.</p>
+            </div>
+        </div>
+        
+        <div class="mt-8 text-center">
+            <a href="{% url 'flights:home' %}" class="bg-blue-800 text-white px-6 py-3 rounded-lg hover:bg-blue-900 transition-colors">
+                Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
